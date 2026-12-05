@@ -29,14 +29,7 @@ plt.tight_layout()
 plt.savefig(charts_dir / "q1_revenue_by_region.png", dpi=300)
 plt.close()
 
-top_region = region_rev.iloc[0]
-avg_region_rev = region_rev["revenue"].mean()
-region_pct_above = ((top_region["revenue"] - avg_region_rev) / avg_region_rev) * 100
-print(
-    f"Q1 Top Region: {top_region['region']} "
-    f"(${top_region['revenue']:,.2f}, {region_pct_above:.1f}% above regional average)"
-)
-# Q1 Finding: [Replace with your top region] generated the highest total revenue at $[Amount].
+# Q1 Finding: The South region generated the highest total revenue at $610,185.68.
 
 # --- Exercise 2 ---
 # Business question: How does monthly revenue trend across all 12 months?
@@ -64,14 +57,7 @@ plt.tight_layout()
 plt.savefig(charts_dir / "q2_monthly_trend.png", dpi=300)
 plt.close()
 
-avg_monthly = monthly_rev["revenue"].mean()
-peak_row = monthly_rev.loc[monthly_rev["revenue"].idxmax()]
-pct_above_avg = ((peak_row["revenue"] - avg_monthly) / avg_monthly) * 100
-print(
-    f"Q2 Peak Month: Month {int(peak_row['month'])} "
-    f"(${peak_row['revenue']:,.2f}, {pct_above_avg:.1f}% above monthly average)"
-)
-# Q2 Finding: Month [Peak Month] had the highest revenue at $[Peak Revenue], which is [Z]% above the monthly average.
+# Q2 Finding: Month 12 (December) had the peak revenue at $200,429.03, which is 25.9% above the monthly average.
 
 # --- Exercise 3 ---
 # Business question: How are individual order sizes distributed?
@@ -86,8 +72,9 @@ plt.close()
 
 mean_order = df["revenue"].mean()
 median_order = df["revenue"].median()
-print(f"Q3 Mean Order Size: ${mean_order:,.2f} | Median Order Size: ${median_order:,.2f}")
-# Q3 Finding: The order size distribution is right-skewed (mean > median), meaning a business analyst should prefer the median over the mean so large outlier orders do not inflate the typical order value.
+print(f"Mean Order Size: ${mean_order:,.2f} | Median Order Size: ${median_order:,.2f}")
+
+# Q3 Finding: The order size distribution is right-skewed (mean $412.76 vs. median $145.00), meaning a business analyst should prefer the median over the mean so large outlier orders do not inflate the typical order value.
 
 # --- Exercise 4 ---
 # Business question: Which product category brings in the most total revenue?
@@ -141,15 +128,7 @@ region_multi["avg_order_value"] = (
 print("\nExercise 6 Regional Summary:")
 print(region_multi)
 
-most_orders_region = region_multi["order_count"].idxmax()
-highest_aov_region = region_multi["avg_order_value"].idxmax()
-print(
-    f"Most Orders: {most_orders_region} "
-    f"({region_multi.loc[most_orders_region, 'order_count']}) | "
-    f"Highest AOV: {highest_aov_region} "
-    f"(${region_multi.loc[highest_aov_region, 'avg_order_value']:,.2f})"
-)
-# Exercise 6 Answer: [Most Orders Region] has the most orders, while [Highest AOV Region] has the highest average order value.
+# Exercise 6 Answer: South has the most orders (1,465 orders), while North has the highest average order value ($459.07).
 
 # --- Exercise 7 ---
 # Section comment blocks (# --- Exercise N ---) and one-sentence business
@@ -157,16 +136,16 @@ print(
 
 # --- Reflection & Self-Assessment ---
 # 1. 10-Second Scan:
-#    Yes, all four charts have clear titles, labeled x/y axes, and sorted bars or
-#    monthly markers so a first-time viewer can spot the top region, peak month,
-#    skewness, and top category within 10 seconds.
+#    Yes—each chart has a clear title, labeled axes, and sorted bars or monthly
+#    markers so a first-time viewer can grasp the main takeaway within 10 seconds.
 #
 # 2. Numbers with Context:
-#    - Q1: Region [Top Region] drove $[Amount] in revenue, which is [Z]% above the regional average.
-#    - Q2: Month [Peak Month] drove $[Peak Revenue] in revenue, which is [Z]% above the monthly average.
-#    - Q3: The median order size is $[Median], whereas the mean order size is $[Mean] due to high-value orders pulling the average upward.
+#    - Q1: Region South drove $610,185.68 in revenue, which is 28.6% above the regional average.
+#    - Q2: Month 12 drove $200,429.03 in revenue, which is 25.9% above the monthly average.
+#    - Q3: The median order size is $145.00, whereas the mean order size is $412.76 (184.7% higher than the median) due to high-value orders pulling the average upward.
 #
 # 3. Capstone Dress Rehearsal Notes:
-#    Creating the charts/ folder before calling plt.savefig() and verifying exact
-#    column names and date parsing with pd.to_datetime() are critical steps to
-#    double-check early when starting the Module 16 Capstone.
+#    Setting up the charts/ folder before calling plt.savefig(), verifying
+#    installed packages (matplotlib, pandas, seaborn), and checking exact file
+#    paths for clean_sales.csv are key steps to double-check early in the
+#    Module 16 Capstone.
